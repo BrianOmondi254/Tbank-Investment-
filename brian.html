@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>TBANK SYSTEM</title>
+      <link rel="stylesheet" href="brian.css">
+    </head>
+
+    <body>
+       <!-- .Note tbank system is option  ed into
+        client account ,intermediaries account's and targeted account  -->
+
+       <h1>T.BANK SYSTEM</h1> 
+       <!-- entry and conformation of personal account database   -->
+        <div class="systemMain" id="systemMain" style="display: none;">
+          <h2> Enter Phone Number</h2>
+            <ol type="1">
+             <label for="phoneNumber"> Phone Number</label><br>
+             <input type="text" id="phoneNumber" placeholder="Enter Phone Number"><br>
+             <button onclick="checkPhoneNumber()"> Enter</button>
+            </ol>
+            <p id="check"></p>
+        </div>
+
+     <!--if phone number not with the json database display
+      entry of name and phone number--> 
+        <div class="dataEntry" id="dataEntry" STYLE="display: none;">
+           <h2> Enter identities</h2> 
+           <label for="name"> Enter Name </label><br>
+           <input type="text" id="name" placeholder="Name"><br>
+           <label for="phoneNomber"> Enter Phone Number </label><br>
+           <input type="text" id="phoneNomber" placeholder="Phone Number"><br>
+           <button onclick="submitData()"> Submit</button>
+        </div>
+
+     <!-- main options for targeted account -->
+        <div class="mainoptions" id="mainOptions">
+            <h3>Select Account</h3> 
+            <ol type="1">
+             <button onclick="personalAccount()"> <li> personal account </li></button> <br>
+             <button onclick="generalAccount()"> <li>general account </li></button>
+            </ol>
+        </div>
+        <div class="optionMain" id="optionMain" style="display: none;">
+            <ol type="1">
+                <button onclick="personal(send)"><li>Send money</li></button><br>
+                <button onclick="personalA()"><li>Account Balance</li></button><br>
+                <button onclick="personalB()"><li>Mini Statement</li></button><br>
+                <button onclick="personalC()"><li>withdraw</li></button><br>
+                <button onclick="personalD()"><li>Change Pin</li></button><br>
+                <button onclick="backT()"> <li>back</li></button>
+
+            </ol>
+        </div>
+
+        <!--sending money personal a/c options-->
+        <div class="sendPersonal" id="sendPersonal" style="display:none ;">
+            <h3>Entries</h3>
+            <ol type="1">
+                <label>Enter Number</label><br>
+                <li>
+                    <input type="text" id="enterNumber" placeholder="Enter Number">
+                </li>
+                <label>Enter Amount</label><br>
+                <li>
+                    <input type="text" id="enterAmount" placeholder="Enter Amount">
+                </li>
+                <label>Enter Pin</label>
+                <li>
+                    <input type="text" id="enterPin" placeholder="Enter Pin">
+                </li>
+                <li>
+                    <button onclick="submitSend()"> Submit</button><br>
+                </li>
+            </ol>
+        </div>
+
+        <!--options for send money-->
+        <div class="send" id="send" style="display:none ;">
+            <h3>send money</h3>
+            <ol type="1">
+               <button onclick="pAccount()"> <li>personal a/c  <A></li></button><br>
+               <button onclick="gAccount()"><li>general a/c </li></button><br>
+               <button onclick="backL()"><li>Back</li></button>
+            </ol>
+        </div> 
+
+        <!--send money to general account -->
+        <div class="sendGeneral" id="sendGeneral" style="display: none;">
+            <h3>identify account</h3>
+            <ol type="1">
+                <button onclick="sendGr()"><li>Enter Cord</li> </button><br>
+                <button onclick="sendGl()"> <li>Select A/c Name </li> </button> <br>
+                <button onclick="sendGa()"><li>Back
+                </li></button><br>
+            </ol>
+        </div>
+
+        <!--transaction cord generated through sms cord -->
+        <div class="groupNa" id="groupNa" style="display:none;">
+            <h3>Group Number</h3>
+            <ol>
+                <label> Enter Cord </label><br>
+                <input type="number" placeholder="Group A/C Number"><br>
+                <button onclick="nSubmit()">submit
+                </button>
+            </ol>
+        </div>
+        <!--account optioned to get amount -->
+        <div class="selectC" id="selectC" style="display:none ;">
+            <h3>Select Account </h3>
+            <ol type="1">
+                <button onclick="soccoA()"><li>One Socco Alliance</li></button><br>
+                <button onclick="soccoB()"><li>Kinda E Eteko</li></button><br>
+                <button onclick="soccoC()"><li> JOWYO Group </li></button><br>
+                <button onclick="soccoD()"><li> submit</li></button><br>
+            </ol>    
+        </div>
+
+        <!--selected account amount pin and related account of entries -->
+        <div class="selectN" id="selectN" style="display:none ;">
+            <h3>Selected Name</h3>
+            <ol>
+                <li> <input type="number" placeholder="Account To settle"></li>
+                <li> <input type="number" placeholder="Amount To Send "></li>
+                <li> <input type="number"placeholder="Pin Entry"></li>
+                <li><button onclick="nameM()"> submit</button></li>
+            </ol>
+        </div>
+
+        <!--how to see account balance -->
+        <div class="accountB" id="accountB" style="display:none ;">
+            <h3>account Balance</h3>
+            <input type="number" placeholder="Enter Pin"> <br>
+            <button onclick="bal()">submit</button>
+        </div>
+        <!--transaction notification-->
+        <div class="balance" id="balance" style="display:none ;">
+            <p> Personal acount balance structure i.e date,amount and transaction cord number </p>
+            <button onclick="par()">ok</button>
+        </div>
+
+        <!--withdrawal options -->
+        <div class="withdraw" id="withdraw" style="display:none ;">
+            <ol type="1" >
+                <li><button onclick="draw()">Through Agent </button></li>
+                <li><button onclick="draw()"> TO Mpesa </button></li>
+                <li><button onclick="withdrawA()">Back</button></li>
+            </ol>
+        </div>
+
+        <!--withdrawal through agent-->
+        <div class="agent" id="agent" style="display:none ;">
+            <h3>Entries </h3>
+            <input type="number" placeholder="agent number">
+            <input type="number" placeholder="amount "><br>
+            <button onclick="agentA()"> submit</button>
+            
+        </div>
+
+        <!--withdrawal made to mpesa -->
+        <div class="mpesa" id="mpesa" style="display:none ;">
+            <h3>withdrawal to Mpesa </h3>
+            <ol type="1">
+                <li> <input type="number" placeholder="Enter Amount "></li>
+                <li><input type="number" placeholder="Enter Pin"></li>
+                <button onclick="withD()"> submit</button>
+            </ol>    
+        </div>        
+
+        <div class="withR" id="withR" style="display:none ;">
+            <p> Transaction Statement i.e wrong pin, account bal, successful</p>
+            <button onclick="par()">ok</button>
+        </div>
+        <!--part two-->
+        <div class="not" id="not" style="display: none;">
+            <p> transaction statements</p>
+            <button onclick="notR()">ok</button>
+        </div>
+
+        <!--mini statement content -->
+        <div class="statement" id="statement" style="display:none ;">
+            <h3>Select Period</h3>
+            <ol>
+                <button onclick="long()"><li>Long Statement</li></button><br>
+                <button onclick="short()"><li>short Statement</li></button><br>
+                <button onclick="shortS()"><li> back</li></button>
+                
+            </ol>
+        </div>
+        
+        <!--long statement options-->
+        <div class="State" id="state" style="display:none ;">
+            <h3> select period </h3>
+            <ol>
+                <button onclick="month()"><li>1 month </li></button><br>
+                <button onclick="month()"><li>3 Month</li></button><br>
+                <button onclick="month()"><li>6 Month </li></button><br>
+                <button onclick="month()"><li> 1 Year </li></button><br>
+                <button onclick="monthY()"><li> back</li> </button>
+            </ol>
+        </div> 
+        <!--selected statement of in query entries-->
+        <div class="month" id="month" style="display: none;">
+            <h3>Enter Pin</h3>
+            <input type="number" placeholder=" enter pin "><br>
+            <button onclick="enterP()"> submit</button>
+        </div>
+        <div class="email" id="email" style="display:none ;">
+            <input type="email" placeholder="Enter Email"><br>
+            <input type="number" placeholder="Enter Whatsapp Number">
+            <input type="number" placeholder="Enter Pin "><br><br>
+            <button onclick="numberE()"> submit </button>
+            
+        </div>
+
+        <!--change pin entries-->
+        <div class="change" id="change" style="display:none ;">
+            <h3> Change Pin</h3>
+            <ol>
+                <button onclick="forgotten()"><li>Forgotten Pin</li></button><br>
+                <button onclick="newPin()"><li>Change pin</li> </button>
+            </ol>
+        </div>
+
+        <!--forgotten pin options-->
+        <div class="for" id="for" style="display:none ;">
+            <h3> Forgotten pin </h3>
+            <ol>
+                <input type="number" placeholder="Enter ID Number">
+                <input type="number"placeholder ="Enter Last Transaction">
+                <input type="number"placeholder=" Enter New Pin"><br>
+                <input type="number"placeholder=" Conform New Pin "><br>
+                <button onclick="tra()">submit</button>
+            </ol>
+        </div>
+
+        <!--new in options-->
+        <div class="newP" id="newP" style="display:none ;">
+            <h3> New Pin Entry</h3>
+            <input type="number" placeholder="Enter Current Pin ">
+            <input type="number" placeholder=" New Pin">
+            <input type="number" placeholder=" Conform New Pin "><br>
+            <button onclick="newC()">submit</button>
+        </div>
+
+
+
+        <!--general account options -->
+        <div class="generalMainOptions" id="generalMainOptions" style="display: none"> 
+           <h3>General Account </h3>
+           <button onclick="myGroups()"> my groups </button> <br>
+           <button onclick="create()"> create group a/c </button> <br>
+           <button onclick="goBackOption()" id="backOption"> Back </button>
+        </div>
+        
+     <!-- list of groups linked to account holder -->
+        <div class="grouplist" id="myGroup" style="display: none;">
+            <h2> My Groups</h2>
+            <ol type="1">
+             <button onclick="group()"><li> Ane socco alliance</li> </button> <br>
+             <button onclick="group()"><li> Kinda e teko</li> </button><br>
+             <button onclick="group()"> <li> JOWYO WOMEN GROUP </li> </button><br>
+            <button onclick="group()"><li> Achung` Kenda </li> </button><br>
+             <button onclick="back()" id="back"> <li>Back </li></button>
+            </ol>      
+        </div>
+
+     <!-- creation of group procedure-->
+        <div class="createGroup" id="createGroups" style="display: none;">
+         <h2> Create group</h2>
+         <button onclick="pendingAccount()">Pending account</button><br>
+         <button onclick="Newaccount()">New account</button> <br>
+         <button onclick="backButton()"> Back</button>
+        </div>
+
+     <!--pending account; a/c pertly created-->
+       <div class="pendingAccounts" id="pendingAccounts" style="display: none;">
+         <h2>Pending Account</h2>
+         <button onclick="selectGroup()"> select group</button><br>
+         <button onclick="enterAccount()"> Enter number </button> <br>
+         <button onclick="backGo()">Back</button>
+        </div>    
+
+     <!--select group from list of groups-->
+        <div class="selectName" id="selectName" style="display: none;">
+         <h2>Select Group</h2>
+         <button onclick="groupcreate()"> Ane socco alliance</button><br>
+         <button onclick="groupcreate()"> Kinder E Teko </button><br>
+         <button onclick="backG()">back</button>
+         </div>
+
+     <!--identification of process end stage -->
+     <!-- if stage 5 attained -->
+     <!--if total group members submitted  early by agent is less than the recommended-->
+                        
+        <div class="addmemberform" id="addMemberForm" style="display: none;">
+         <h2>add member</h2>
+         <label for="phonenomber">Enter Phone Number </label><br>
+         <input type="text" id="phoneNomber" name="phonenomber"><br>
+         <button onclick="addMember()">add</button><br>
+         <button onclick="backB()">cancel</button>
+         <!-- if add,then the number have to verified with account identifier pk numbers in personal account -->
+         <!--considered unavailable output add member option above with a note showing number entered not within personal account data base-->
+         <!--if available then proceed by output confirmation  noting the name obtain from the pk data structure identified, if not confirmed then display above add member if confirmed then display  button optioned for add member or cancel addition -->
+        </div>
+        <div class="proceed" id="proceeding" style="display: none;">
+          <h2>select option</h2>
+          <button onclick="addMember()">continue</button>
+          <button onclick="mainMenu()">main menu</button>
+        </div>           
+        <script src="brian.js"></script>
+    </body>
+</html>
